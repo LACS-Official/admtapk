@@ -60,7 +60,7 @@ export const SITE_CONFIG = {
       description:
         "深度的系统洞察，直观的数据展示。玩机管家安卓端 让复杂的 Android 系统管理变得如丝般顺滑。",
       image:
-        "https://img-g.lacs.cc/file/1770038394235_SnowShot_2026-02-02_18-38-19.webp",
+        "https://img-g.lacs.cc/file/admtapk/1783682852173_Screenshot_2026-07-10-16-08-32-695_admtapk.lacs...png",
       features: [
         "全方位的设备信息展示",
         "实时的系统日志捕获",
@@ -76,7 +76,7 @@ export const SITE_CONFIG = {
           title: "欢迎使用",
           description: "玩机管家安卓端，让设备管理变得简单而高效。",
           image:
-            "https://img-g.lacs.cc/file/1770038393216_SnowShot_2026-02-02_16-36-04.webp",
+            "https://img-g.lacs.cc/file/admtapk/1783682852173_Screenshot_2026-07-10-16-08-32-695_admtapk.lacs...png",
         }
       ],
     },
@@ -89,7 +89,7 @@ export const SITE_CONFIG = {
     gallery: {
       title: "界面预览",
       images: [
-        "https://img-g.lacs.cc/file/1770038393216_SnowShot_2026-02-02_16-36-04.webp",
+        "https://img-g.lacs.cc/file/admtapk/1783682852173_Screenshot_2026-07-10-16-08-32-695_admtapk.lacs...png",
       ],
     },
   },
@@ -106,96 +106,10 @@ export const SITE_CONFIG = {
         description:
           "自研智能连接技术，支持 USB 与 无线 双模式。秒识别，瞬时同步，让连接不再是阻碍。",
         image:
-          "https://img-g.lacs.cc/file/1770038394235_SnowShot_2026-02-02_18-38-19.webp",
+          "https://img-g.lacs.cc/file/admtapk/1783682852173_Screenshot_2026-07-10-16-08-32-695_admtapk.lacs...png",
         badges: ["全自动发现", "断线重连", "多设备并发"],
         color: "bg-white dark:bg-black",
-      },
-      {
-        title: "Fastboot镜像可视化",
-        description: "支持查看，导出，让Fastboot镜像管理变得简单高效。",
-        image:
-          "https://img-g.lacs.cc/file/1770043646538_SnowShot_2026-02-02_22-46-23.webp",
-        badges: ["分类查看", "核心作用详解"],
-        color: "bg-gray-50 dark:bg-gray-900/40",
-        reverse: true,
-      },
-      {
-        title: "全能的应用管理",
-        description:
-          "从安装、提权到卸载等功能。权限深度管控，掌控应用每一个细节。",
-        image:
-          "https://img-g.lacs.cc/file/1770038395136_SnowShot_2026-02-02_18-51-34.webp",
-        badges: [
-          "批量卸载",
-          "批量冻结/解冻",
-          "强行停止",
-          "导出apk",
-          "清除数据",
-          "导入/导出列表",
-        ],
-        color: "bg-white dark:bg-black",
-      },
-      {
-        title: "低延时设备投屏",
-        description:
-          "基于scrcpy的屏幕镜像。支持多种设置，在电脑上也能享受高帧率顺滑操作。",
-        image:
-          "https://img-g.lacs.cc/file/1770038393162_SnowShot_2026-02-02_18-41-20.webp",
-        badges: ["高清镜像", "键鼠同步", "剪贴板共享"],
-        color: "bg-gray-50 dark:bg-gray-900/40",
-        reverse: true,
-      },
-      {
-        title: "全能的应用安装功能",
-        description: "支持单个安装、批量安装、遍历文件夹安装包安装",
-        image:
-          "https://img-g.lacs.cc/file/1770038385884_SnowShot_2026-02-02_18-50-53.webp",
-        badges: ["批量安装", "遍历安装"],
-        color: "bg-white dark:bg-black",
-      },
-      {
-        title: "按键模拟",
-        description: "支持各种常用按键模拟",
-        image:
-          "https://img-g.lacs.cc/file/1770038388771_SnowShot_2026-02-02_18-41-06.webp",
-        badges: ["按键模拟"],
-        color: "bg-gray-50 dark:bg-gray-900/40",
-        reverse: true,
-      },
-      {
-        title: "设备系统设置",
-        description: "支持显示控制，动画速度，电源管理，电池模拟",
-        image:
-          "https://img-g.lacs.cc/file/1770038393224_SnowShot_2026-02-02_18-51-57.webp",
-        badges: ["显示控制", "动画速度", "电源管理", "电池模拟"],
-        color: "bg-white dark:bg-black",
-      },
-      {
-        title: "镜像刷入",
-        description: "支持常规镜像刷入，到指定的分区，以及强大的刷入模式",
-        image:
-          "https://img-g.lacs.cc/file/1770038397996_SnowShot_2026-02-02_18-52-41.webp",
-        badges: ["常规刷入", "分区刷入", "刷入模式"],
-        color: "bg-gray-50 dark:bg-gray-900/40",
-        reverse: true,
-      },
-      {
-        title: "线刷功能",
-        description: "支持小米线刷功能",
-        image:
-          "https://img-g.lacs.cc/file/1770038390097_SnowShot_2026-02-02_18-55-41.webp",
-        badges: ["线刷功能"],
-        color: "bg-white dark:bg-black",
-      },
-      {
-        title: "在线资源",
-        description: "支持在线资源下载",
-        image:
-          "https://img-g.lacs.cc/file/1770038395960_SnowShot_2026-02-02_18-55-51.webp",
-        badges: ["在线资源"],
-        color: "bg-gray-50 dark:bg-gray-900/40",
-        reverse: true,
-      },
+      }
     ],
     subFeatures: [
       {
