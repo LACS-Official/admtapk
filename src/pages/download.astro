@@ -69,6 +69,22 @@ const { platforms } = downloadPage;
             )
           }
           {
+            downloads.pan123 && (
+              <a
+                href={downloads.pan123}
+                target="_blank"
+                class="px-8 py-3 bg-[#006CFF] text-white rounded-xl font-medium text-base hover:bg-[#E06F00] transition-colors flex items-center gap-2"
+              >
+                <img
+                  src={downloadPage.providerIcons.pan123}
+                  alt="123Pan"
+                  class="w-5 h-5 object-contain"
+                />
+                123云盘下载
+              </a>
+            )
+          }
+          {
             downloads.thunderPan && (
               <a
                 href={downloads.thunderPan}
@@ -103,9 +119,7 @@ const { platforms } = downloadPage;
         </div>
       </div>
 
-      <div
-        class="max-w-2xl mx-auto"
-      >
+      <div class="max-w-2xl mx-auto">
         <!-- Android Platform -->
         <div
           class="p-8 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800"

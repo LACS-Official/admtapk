@@ -156,6 +156,7 @@ export const SITE_CONFIG = {
       quark: "/img/icons/夸克网盘.svg",
       baidu: "/img/icons/百度网盘.svg",
       thunderPan: "/img/icons/迅雷.svg",
+      pan123: "/img/icons/123云盘.svg",
     },
     platforms: {
       android: {
