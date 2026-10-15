@@ -4,6 +4,20 @@ import { SITE_CONFIG } from "@/config/site";
 import ImageLightbox from "@/components/ImageLightbox.astro";
 import StatsCounter from "@/components/StatsCounter";
 import AppleScrollEffects from "@/components/AppleScrollEffects.astro";
+
+// 在服务器端预取统计数据，消除首屏等待与 0 闪烁
+let initialStats = null;
+try {
+  const statsRes = await fetch(SITE_CONFIG.stats.apiUrl);
+  if (statsRes.ok) {
+    const statsJson = await statsRes.json();
+    if (statsJson.success && statsJson.data) {
+      initialStats = statsJson.data;
+    }
+  }
+} catch (e) {
+  // 静默容错
+}
 ---
 
 <MainLayout
@@ -211,7 +225,7 @@ import AppleScrollEffects from "@/components/AppleScrollEffects.astro";
     class="py-12 md:py-20 bg-gray-50 dark:bg-gray-900/40 border-t border-gray-100 dark:border-gray-800"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <StatsCounter client:visible />
+      <StatsCounter client:load initialData={initialStats} />
     </div>
   </section>
 

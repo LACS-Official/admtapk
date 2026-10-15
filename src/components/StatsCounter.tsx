@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { SITE_CONFIG } from '@/config/site';
 
-const StatsCounter: React.FC = () => {
-  const [statsData, setStatsData] = useState<Record<string, any>>({});
-  const [loading, setLoading] = useState(true);
+interface StatsCounterProps {
+  initialData?: Record<string, any> | null;
+}
+
+const StatsCounter: React.FC<StatsCounterProps> = ({ initialData }) => {
+  const [statsData, setStatsData] = useState<Record<string, any>>(initialData || {});
+  const [loading, setLoading] = useState(!initialData || Object.keys(initialData).length === 0);
 
   const { stats } = SITE_CONFIG;
 
@@ -44,9 +48,9 @@ const StatsCounter: React.FC = () => {
           className="p-4 sm:p-6 border border-gray-100 dark:border-gray-800 rounded-xl bg-white dark:bg-black"
         >
           <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2">
-            {!loading ? (
+            {!loading || statsData[item.key] !== undefined ? (
               <>
-                {formatNumber(statsData[item.key] || item.value)}
+                {formatNumber(statsData[item.key] ?? item.value)}
                 {item.suffix}
               </>
             ) : (
