@@ -60,8 +60,7 @@ export const API_CONFIG = {
     // 默认请求头
     HEADERS: {
       'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      'Origin': SITE_CONFIG.url
+      'Accept': 'application/json'
     }
   },
   

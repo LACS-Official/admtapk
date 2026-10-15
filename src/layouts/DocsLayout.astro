@@ -3,6 +3,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SimpleAnnouncementBanner from "@/components/SimpleAnnouncementBanner.astro";
+import "@/styles/markdown.css";
 
 export interface Props {
   title: string;
@@ -26,7 +27,7 @@ try {
       title: "开始使用",
       items: [
         { name: "介绍", href: "/docs", icon: "📖" },
-        { name: "安装指南", href: "/docs/installation/windows", icon: "🔧" },
+        { name: "系统要求", href: "/docs/installation/requirements", icon: "🔧" },
         {
           name: "快速入门",
           href: "/docs/user-guide/getting-started",
@@ -35,39 +36,8 @@ try {
       ],
     },
     {
-      title: "用户指南",
+      title: "帮助与支持",
       items: [
-        {
-          name: "设备连接",
-          href: "/docs/user-guide/device-connection",
-          icon: "🔌",
-        },
-        {
-          name: "远程控制",
-          href: "/docs/user-guide/remote-control",
-          icon: "📱",
-        },
-        {
-          name: "文件管理",
-          href: "/docs/user-guide/file-management",
-          icon: "📁",
-        },
-        {
-          name: "应用管理",
-          href: "/docs/user-guide/app-management",
-          icon: "📦",
-        },
-        {
-          name: "批量操作",
-          href: "/docs/user-guide/batch-operations",
-          icon: "⚡",
-        },
-      ],
-    },
-    {
-      title: "帮助",
-      items: [
-        { name: "故障排除", href: "/docs/troubleshooting", icon: "🔧" },
         { name: "常见问题", href: "/docs/troubleshooting/faq", icon: "❓" },
         { name: "联系支持", href: "/contact", icon: "💬" },
       ],
@@ -81,9 +51,7 @@ const currentUrl = Astro.url.pathname;
 
 <BaseLayout title={title} description={description}>
   <SimpleAnnouncementBanner slot="announcement" />
-  <!-- 在head中添加样式和脚本 -->
-  <link rel="stylesheet" href="/src/styles/markdown.css" slot="head" />
-  <script src="/js/syntax-highlight.js" slot="head"></script>
+  <script is:inline src="/js/syntax-highlight.js" slot="head"></script>
 
   <div class="min-h-screen flex flex-col">
     <!-- 统一导航栏 -->

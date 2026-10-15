@@ -569,30 +569,16 @@ export class SoftwareVersionService extends VersionApiService {
         isStable: latestVersion.isStable,
         latestVersionId: latestVersion.id,
 
-        // Windows 下载配置 - 只有最新版本提供下载
-        windows: {
+        // Android 下载配置 - 只有最新版本提供下载
+        android: {
           installer: {
-            name: "安装程序",
-            filename: `${SITE_CONFIG.name}-${latestVersion.version}-Setup.exe`,
-            size: latestVersion.fileSize || "14MB",
+            name: "Android 安装包",
+            filename: `${SITE_CONFIG.name}-${latestVersion.version}.apk`,
+            size: latestVersion.fileSize || "18MB",
             url: latestVersion.downloadLinks?.official || "#",
-            description: "推荐：完整安装包，包含所有功能",
+            description: "官方直接安装包 (.apk)，专为安卓端优化",
             isLatest: true
           }
-        },
-
-        // macOS 下载配置 - 暂不支持
-        macos: {
-          status: "unsupported",
-          message: "暂不支持下载",
-          description: "macOS 版本正在开发中，敬请期待"
-        },
-
-        // Linux 下载配置 - 暂不支持
-        linux: {
-          status: "unsupported",
-          message: "暂不支持下载",
-          description: "Linux 版本正在开发中，敬请期待"
         },
 
         // 所有版本信息（用于版本历史显示）

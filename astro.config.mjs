@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
 
 export default defineConfig({
-  site: "https://admt.lacs.cc",
+  site: "https://admtapk.lacs.cc",
   output: "server",
   adapter: vercel({
     webAnalytics: { enabled: true },

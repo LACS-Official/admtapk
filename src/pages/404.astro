@@ -1,0 +1,39 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { SITE_CONFIG } from "@/config/site";
+---
+
+<MainLayout
+  title={`页面未找到 - ${SITE_CONFIG.name}`}
+  description="抱歉，您访问的页面不存在或已被移除。"
+  noindex={true}
+>
+  <div class="min-h-[75vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-black">
+    <div class="max-w-md w-full text-center">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 mb-8 font-mono text-3xl font-bold">
+        404
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+        页面未找到
+      </h1>
+      <p class="text-base sm:text-lg text-gray-500 dark:text-gray-400 mb-10 font-light leading-relaxed">
+        您访问的链接可能已失效、被移动，或输入的网址有误。
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/"
+          class="px-8 py-3.5 rounded-full bg-black dark:bg-white text-white dark:text-black font-medium text-base hover:opacity-85 transition-opacity"
+        >
+          返回首页
+        </a>
+        <a
+          href="/download"
+          class="px-8 py-3.5 rounded-full border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 font-medium text-base hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+        >
+          下载中心
+        </a>
+      </div>
+    </div>
+  </div>
+</MainLayout>

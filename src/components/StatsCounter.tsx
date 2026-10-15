@@ -14,7 +14,6 @@ const StatsCounter: React.FC = () => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Origin: SITE_CONFIG.url,
           },
         });
         const result = await response.json();

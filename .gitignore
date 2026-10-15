@@ -38,6 +38,7 @@ node_modules/
 ehthumbs.db
 Thumbs.db
 desktop.ini
+*.lnk
 
 # Logs
 *.log

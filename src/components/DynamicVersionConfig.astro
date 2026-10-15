@@ -4,8 +4,7 @@
  * 通过API获取最新版本信息并更新下载配置
  * 只有最新版本提供下载链接，其他版本只显示日志
  */
-import { SITE_CONFIG } from '@/config/site';
-import { deviceManagerVersionApi, type SoftwareVersionHistory } from '@/services/versionApi';
+import { softwareVersionApi, type SoftwareVersionHistory } from '@/services/versionApi';
 import DownloadsSection from '@/components/DownloadsSection.astro';
 
 // 尝试获取最新版本信息和所有版本信息
@@ -18,19 +17,20 @@ try {
   console.log('Fetching version data with download policy...');
 
   // 获取版本信息（包含下载策略）
-  const versionData = await deviceManagerVersionApi.getAllVersionsWithDownloadPolicy();
+  const versionData = await softwareVersionApi.getAllVersionsWithDownloadPolicy();
   
   if (versionData.latestVersion) {
-    latestVersion = versionData.latestVersion;
+    const currentLatest = versionData.latestVersion;
+    latestVersion = currentLatest;
     allVersions = versionData.allVersions;
     
     console.log('Successfully fetched version data:');
-    console.log('- Latest version:', latestVersion.version, 'with ID:', latestVersion.id);
+    console.log('- Latest version:', currentLatest.version, 'with ID:', currentLatest.id);
     console.log('- Total versions:', allVersions.length);
-    console.log('- Latest version download URL:', latestVersion.downloadLinks?.official);
+    console.log('- Latest version download URL:', currentLatest.downloadLinks?.official);
 
     // 生成动态下载配置
-    dynamicDownloadConfig = await deviceManagerVersionApi.generateDynamicDownloadConfig();
+    dynamicDownloadConfig = await softwareVersionApi.generateDynamicDownloadConfig();
   } else {
     console.warn('No version data available');
     errorMessage = 'API暂无版本数据，请稍后重试';

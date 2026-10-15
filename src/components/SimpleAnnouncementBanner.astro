@@ -1,13 +1,16 @@
 ---
 /**
  * 简化版公告横幅组件
- * 用于测试和确保公告功能正常工作
+ * 用于主页及全局显示重要通知
  */
+import { SITE_CONFIG } from "@/config/site";
+const softwareId = SITE_CONFIG.softwareId || 19;
 ---
 
 <!-- 公告横幅 - 只在有真实API数据时显示 -->
 <div
   id="announcement-banner"
+  data-software-id={softwareId}
   class="announcement-banner fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 dark:bg-white dark:bg-opacity-10 shadow-xl backdrop-blur-sm transform -translate-y-full transition-transform duration-500 ease-out"
   style="display: none;"
 >
@@ -61,8 +64,9 @@
     }
 
     // 从API获取公告数据
+    const currentSoftwareId = banner.getAttribute("data-software-id") || "19";
     fetch(
-      "https://api-g.lacs.cc/app/software/id/1/announcements?published=true&limit=3",
+      `https://api-g.lacs.cc/app/software/id/${currentSoftwareId}/announcements?published=true&limit=3`,
     )
       .then((response) => {
         console.log("API response status:", response.status);

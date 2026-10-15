@@ -52,10 +52,10 @@ import { SITE_CONFIG } from "@/config/site";
         >
           <div class="bg-white p-4 rounded-[1.8rem] shadow-inner">
             <img
+              id="group-modal-qr"
               src={SITE_CONFIG.group.qrCode}
               alt="QR Code"
               class="w-48 h-48 object-contain"
-              onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(window.location.href)"
             />
           </div>
         </div>
@@ -125,6 +125,13 @@ import { SITE_CONFIG } from "@/config/site";
     const openButtons = document.querySelectorAll(".open-group-modal");
     const closeButtons = document.querySelectorAll(".close-modal-button");
     const permanentHideBtn = modal.querySelector(".permanently-hide-button");
+    const qrImg = document.getElementById("group-modal-qr") as HTMLImageElement | null;
+
+    if (qrImg) {
+      qrImg.onerror = () => {
+        qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(window.location.href);
+      };
+    }
 
     const STORAGE_KEY = "hide_group_modal_permanently_v1";
 
@@ -174,10 +181,25 @@ import { SITE_CONFIG } from "@/config/site";
       }
     });
 
-    // Auto-show logic
+    // Auto-show logic: 延时展示并在用户深入浏览时浮现，避免打扰初次访问
     const isPermanentlyHidden = localStorage.getItem(STORAGE_KEY);
-    if (!isPermanentlyHidden) {
-      setTimeout(showModal, 1500);
+    const sessionShown = sessionStorage.getItem("shown_group_modal_session");
+    if (!isPermanentlyHidden && !sessionShown) {
+      const autoShowTimer = setTimeout(() => {
+        sessionStorage.setItem("shown_group_modal_session", "true");
+        showModal();
+      }, 10000);
+
+      const onScrollEngaged = () => {
+        const scrollPercent = (window.scrollY + window.innerHeight) / (document.documentElement.scrollHeight || 1);
+        if (scrollPercent > 0.6) {
+          clearTimeout(autoShowTimer);
+          sessionStorage.setItem("shown_group_modal_session", "true");
+          showModal();
+          window.removeEventListener("scroll", onScrollEngaged);
+        }
+      };
+      window.addEventListener("scroll", onScrollEngaged, { passive: true });
     }
   }
 
